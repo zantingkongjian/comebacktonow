@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微光 · Come Back to Now | 少刷一会儿，早点休息</title><meta name="description" content="想刷手机时，先擦开迷雾，或静看 15 秒风景。听自然的声音，给自己一段专注时间。">
+<meta property="og:title" content="微光 · Come Back to Now"><meta property="og:description" content="想刷手机时，先停 15 秒。在线试试微光的应用守护。"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><script src="sky.js" defer></script><script src="app.js" defer></script></head>
+<body><header><a class="logo" href="./"><img src="spirit.svg" alt="">微光</a>
+<nav><a href="#nature">自然之窗</a><button data-action="focus">专注计时</button><button data-action="community">反馈</button></nav>
+<button class="outline" data-action="ios"><svg viewBox="0 0 20 24" width="16" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="1" width="14" height="22" rx="3"/><path d="M8 19h4"/></svg> iPhone 内测</button></header>
+<main><section class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+<div class="float"><img src="spirit.svg" alt="微光小光灵"><i></i><i></i><i></i></div>
+<div class="brand">COME BACK TO NOW</div><h1>让注意力，回到当下</h1>
+<p>睡前只想刷 5 分钟，回过神已经半小时？<br>微光让你在打开前停一下，需要时临时放行，到点自动锁回。</p>
+<div class="actions"><button class="primary" data-action="demo"><span class="play"></span>体验应用守护</button><button class="outline" data-action="ios">在 iPhone 上使用</button></div>
+</section>
+<section class="wrap" id="nature"><div class="line"><h2>自然之窗</h2><span>选一处风景，静看 15 秒</span></div><div id="scenes"></div>
+<div class="tools"><button data-action="fog">擦开迷雾</button><button data-action="nature">静看 15 秒</button><button data-action="focus">专注计时</button></div></section>
+<section class="wrap app"><div class="copy"><img src="icon.png" alt="微光 App 图标" loading="lazy"><h2>从一个容易分心的 App 开始</h2><p>选好要守护的应用，下次打开前，先给自己一次选择。</p><button class="primary" data-action="ios">申请 TestFlight 体验 ↗</button><small>网页仅模拟守护。实际限制需要在 iPhone 上授权屏幕使用时间。</small></div>
+<div class="uses"><h3>睡前，给今晚画个句号</h3><p>设好安睡时段，睡前少一次无意识的滑动。</p><h3>工作时，只回一条消息</h3><p>选 5、10、15 或 30 分钟，到点自动恢复守护。</p><h3>学习时，停一下再决定</h3><p>擦开迷雾，或看一会儿山林。也可以直接选择不打开。</p></div></section>
+<section class="wrap story"><img src="spirit.svg" alt="" loading="lazy"><h2>故事从《心灵奇旅》开始</h2><p>这部电影我看了好几遍。最让我惦记的，是 22 第一次感受到风吹过、叶子落下的那些瞬间。</p><p>我也常常一有空就摸出手机。于是我做了微光，想让这只小光灵在我顺手点开屏幕时，提醒我抬头看看。也许窗外正好有一场晚霞。</p><p>阿伟 · 微光开发者</p><button class="outline" data-action="community">给我反馈 · 社群意向</button></section>
+</main><footer class="wrap"><a href="https://wayway.space/projects/weiguang/">微光 · Wayway</a><button data-action="community">社群意向</button><a style="margin:0" href="credits.html">素材署名</a><button data-action="privacy">隐私说明</button></footer>
+<dialog id="panel" aria-labelledby="title"><button class="close" aria-label="关闭">×</button><div id="content"></div></dialog>
+<dialog id="stage" aria-labelledby="activity"><canvas id="mist" aria-label="用鼠标或手指擦拭，也可按下方按钮"></canvas><button class="close" aria-label="退出体验">×</button>
+<div class="center"><h2 id="activity"></h2><div id="clock"></div></div><div id="controls"></div></dialog>
+</body></html>
