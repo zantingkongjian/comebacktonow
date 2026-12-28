@@ -56,7 +56,7 @@ const actions={
  ...[5,15,25].map(n=>button(n+' 分钟',()=>start('focus',n*60)))),
  ios:()=>popup('在 iPhone 上体验微光','想试用应用守护和安睡时段？用接收邀请的邮箱发信，有名额时会收到 TestFlight 邀请。<br>'+email,link('申请 TestFlight 体验 ↗',mail('TestFlight 体验申请 · 微光')),button('复制邮箱',copyEmail)),
  community:showCommunity,
- privacy:()=>popup('隐私说明','网页体验无需注册，不上传你的擦拭轨迹或专注记录。关闭页面后计时结束。邮件申请会通过你的邮件应用发送，只有发出后我们才能收到。'),
+ privacy:()=>popup('隐私说明','网页体验无需注册，不上传你的擦拭轨迹或专注记录。资源馆打卡仅保存在当前浏览器，清除网站数据会移除记录。关闭页面后计时结束。邮件申请会通过你的邮件应用发送，只有发出后我们才能收到。'),
  nature:()=>start('nature',15), fog:()=>start('fog')
 }
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=actions[b.dataset.action])
@@ -181,3 +181,5 @@ function result(title,body){
  demoStep(title,body,button('先休息',()=>panel.close(),'primary'),button('在 iPhone 上设置',actions.ios))
 }
 panel.addEventListener('close',()=>clearInterval(passTimer))
+if(location.hash==='#community')showCommunity()
+if(location.hash==='#iphone')actions.ios()

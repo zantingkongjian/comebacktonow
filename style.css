@@ -31,3 +31,7 @@ h1{margin:8px auto 14px}.hero{padding:clamp(108px,14vh,155px) 0 clamp(92px,13vh,
 .community-next{display:block;margin:10px auto 0}
 .group-code{display:block;width:min(168px,100%);margin:12px auto 0;border:8px solid white;border-radius:8px}
 @media(max-width:380px){header{width:94%}nav{gap:8px}.challenge{padding:12px;font-size:13px}}
+nav .library{display:block;color:#a4fff2}
+.entry{display:flex;align-items:center;gap:18px;background:linear-gradient(105deg,#144047,#102a40);border:1px solid #8dfae02b;border-radius:22px;padding:22px 28px;margin:0 auto 40px}
+.entry img{width:44px;filter:drop-shadow(0 0 15px #81ffe988)}.entry strong,.entry small{display:block}.entry small{color:#b8d1dc}.entry span{margin-left:auto;white-space:nowrap;color:#a4fff2}
+@media(max-width:720px){.entry{gap:10px;padding:16px;font-size:14px}.entry img{width:28px}.entry small{font-size:12px}.entry span{font-size:12px}nav{gap:7px;font-size:12px}header .outline{font-size:11px}}
