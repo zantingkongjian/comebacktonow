@@ -1,12 +1,19 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>回到当下 · 微光免费资源馆</title><meta name="description" content="用一分钟听见周围的声音。三段中文引导、五感练习、7 天手机减负计划和十个找回注意力的方法。无需注册。">
-<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=library1"><link rel="stylesheet" href="room.css">
-<script defer src="../sky.js"></script><script defer src="guide.js"></script><script defer src="room.js"></script></head>
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../style.css?v=voice2"><link rel="stylesheet" href="room.css?v=2">
+<script defer src="../sky.js"></script><script defer src="guide.js"></script><script defer src="room.js?v=2"></script></head>
 <body><header><a href="../" class="logo"><img src="../spirit.svg" alt="">微光</a><a href="#plan" class="outline">7 天计划 ↓</a></header>
 <main><div class="intro"><canvas id="sky" aria-hidden="true"></canvas><div class="brand">COME BACK TO NOW　 /　资源馆</div><h1>回到当下</h1><p>给自己一分钟，听听身边的世界。</p></div>
 <div class="wrap shelf"><section id="listen"><div class="line"><h2>听一段引导</h2><span>免费 · 无需登录</span></div><div id="tracks"></div>
-<div id="player" hidden><h3></h3><p id="cue"></p><audio controls playsinline preload="none"></audio><button id="speak" aria-pressed="false" hidden>开启设备朗读</button><small id="voiceHint">自然声 · 同步文字引导</small><details><summary>查看引导词</summary><div id="script"></div></details><p class="note" id="status" role="status"></p></div></section>
+<div id="player" hidden>
+<div class="playerTitle"><h3></h3><div class="switch" role="group" aria-label="播放模式"><button id="narration" aria-pressed="true">人声引导</button><button id="mix" aria-pressed="false">纯自然声</button></div></div>
+<p id="cue"></p><audio playsinline preload="none"></audio>
+<div class="transport"><button id="back" aria-label="后退十秒">10</button><button id="toggle" class="primary" aria-label="播放"></button><button id="forward" aria-label="前进十秒">10</button></div>
+<div class="seek"><span id="now">0:00</span><input type="range" id="seek" min="0" max="60" step="0.1" value="0" aria-label="播放进度"><span id="end">1:00</span></div>
+<p class="note" id="status" role="status"></p>
+<details><summary>查看引导词</summary><div id="script"></div></details></div>
+<small class="byline">微光原创引导 · AI 合成普通话女声，可切换为纯自然声</small></section>
 <section id="senses" class="box"><div><small>5 · 4 · 3 · 2 · 1　 /　五感练习</small><h2 id="prompt" aria-live="polite">把注意力带回身边</h2><p id="hint">从眼前的五样东西开始。慢慢来，不方便的感官可以跳过。</p><button class="primary" id="next">开始练习</button> <button id="skip" hidden>跳过这步</button></div><div id="orb" aria-hidden="true"><img src="../spirit.svg" alt=""></div></section>
 <section id="plan"><div class="line"><h2>7 天手机减负计划</h2><span id="progress" role="status"></span></div><p id="save">每天试一件小事。打卡只保存在当前浏览器。</p><div id="days"></div>
 <a class="outline" download="微光-7天手机减负计划.pdf" href="7-days.pdf">下载计划和练习手册 · PDF ↓</a></section>
