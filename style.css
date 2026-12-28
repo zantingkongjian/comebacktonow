@@ -23,3 +23,11 @@ h1{margin:8px auto 14px}.hero{padding:clamp(108px,14vh,155px) 0 clamp(92px,13vh,
 @media(max-width:720px){.hero p{max-width:22em;padding:0 12px;letter-spacing:0}.hero{padding:94px 0 75px}.brand{font-size:10px}.actions{gap:8px}.actions button{padding:0 15px;font-size:13px}.tools button{padding:0 13px;font-size:13px}.app{padding:25px}.uses{border-top:1px solid #ffffff22;margin-top:25px;padding-top:24px}.story{text-align:left;margin:40px auto}.story p{font-size:15px}.story p:last-of-type{text-align:left}.story button{margin-left:0}nav{gap:10px}header .outline{padding:0 8px}.app .primary{padding:0 12px}}
 @media(max-width:360px){header .outline svg,.actions .play{display:none}.actions button{padding:0 11px}.logo{font-size:16px}.logo img{width:24px}nav{font-size:12px}#panel{padding:48px 18px 22px}.hero p{font-size:13px}}
 @media(min-width:721px) and (max-width:900px){#scenes{grid-template-columns:repeat(2,1fr)}nav{gap:18px}}
+
+.challenge{padding:16px;border-radius:18px;background:linear-gradient(125deg,#22615e80,#143f51);border:1px solid #9effe526;font-size:14px;line-height:1.85;color:#d6e7ed;text-wrap:pretty}
+.challenge strong{display:inline-block;margin-bottom:4px;color:#a4fff2;font-size:16px}
+.address{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;margin-top:12px;font-size:13px;color:#cadfe9;user-select:text}
+.copy-address,.community-next{color:#9bf2e7;min-height:44px;font-size:14px}
+.community-next{display:block;margin:10px auto 0}
+.group-code{display:block;width:min(168px,100%);margin:12px auto 0;border:8px solid white;border-radius:8px}
+@media(max-width:380px){header{width:94%}nav{gap:8px}.challenge{padding:12px;font-size:13px}}

@@ -25,13 +25,37 @@ function popup(title,description,...items){
 function link(text,href){
  const a=document.createElement('a');a.href=href;a.className='primary';a.textContent=text;return a
 }
+function showCommunity(){
+ const invite=communityURL ? link('加入飞书群 ↗',communityURL)
+  : link('发邮件申请入群 ↗',mail('申请加入微光用户交流群')+'&body='+encodeURIComponent('阿伟你好，我想加入微光用户交流群。开放外部入群后，请把邀请链接发到这个邮箱。'))
+ const contact=link('给阿伟写信 ↗',mail('微光使用反馈'))
+ contact.className='outline'
+ const address=button('复制邮箱',copyEmail,'copy-address')
+ const row=document.createElement('div')
+ row.className='address'
+ row.append(email,address)
+ const preview=document.createElement('div')
+ preview.className='challenge'
+ preview.innerHTML='<strong>7 天少刷手机挑战</strong><br>今晚，试着提前 10 分钟放下手机。<br>把这段时间留给一首歌、一本书，或自己。'
+ if(communityURL){
+  const qr=new Image()
+  qr.alt='用飞书扫码加入微光用户交流群'
+  qr.className='group-code'
+  qr.src='feishu.png'
+  qr.onerror=()=>qr.remove()
+  preview.append(qr)
+ }
+ popup('微光用户交流群','一起试试少刷手机的方法，也可以和我聊聊，你希望微光下次改什么。',preview,invite,contact,row)
+ if(!communityURL)invite.before(Object.assign(document.createElement('small'),{className:'note',textContent:'飞书群暂未对外开放，可先发邮件申请。'}))
+ invite.focus({preventScroll:true})
+ panel.scrollTop=0
+}
 const actions={
  demo:beginDemo,
  focus:()=>popup('留一段时间给自己','选择专注时长。使用最近选择的风景，可随时开启环境音。网页计时不会锁定其他应用。',
  ...[5,15,25].map(n=>button(n+' 分钟',()=>start('focus',n*60)))),
  ios:()=>popup('在 iPhone 上体验微光','想试用应用守护和安睡时段？用接收邀请的邮箱发信，有名额时会收到 TestFlight 邀请。<br>'+email,link('申请 TestFlight 体验 ↗',mail('TestFlight 体验申请 · 微光')),button('复制邮箱',copyEmail)),
- community:()=>popup('微光社群',communityURL?'欢迎来聊聊你的使用体验。':'交流群筹备中。想在开放时收到通知，可以发邮件告诉我们。<br>'+email,
- link(communityURL?'加入交流群 ↗':'邮件登记意向 ↗',communityURL||mail('微光社群开放时，请邮件通知我')),button('反馈建议',()=>location.href=mail('微光使用反馈'))),
+ community:showCommunity,
  privacy:()=>popup('隐私说明','网页体验无需注册，不上传你的擦拭轨迹或专注记录。关闭页面后计时结束。邮件申请会通过你的邮件应用发送，只有发出后我们才能收到。'),
  nature:()=>start('nature',15), fog:()=>start('fog')
 }
@@ -45,6 +69,7 @@ function finish(){
  if(demo){stop();stage.close();offerPass();return}
  const wasFocus=mode==='focus';stop();stage.close()
  popup(wasFocus?'这段专注结束了':'还想继续刷吗？',wasFocus?'抬起头，看看远处，让眼睛休息一下。':'想一想，刚刚拿起手机是为了什么。',button(wasFocus?'休息一下':'先放下手机',()=>panel.close(),'primary'),button('再选一处风景',()=>{panel.close();location.hash='nature'}))
+ if(wasFocus)$('#content').append(button('和大家一起少刷手机 →',showCommunity,'community-next'))
 }
 function tick(){
  if(paused)return
@@ -119,7 +144,7 @@ let demo=false, passTimer
 async function copyEmail(e){
  const target=e.currentTarget
  try{await navigator.clipboard.writeText(email);target.textContent='已复制邮箱'}
- catch{target.textContent='请长按上方邮箱复制'}
+ catch{target.textContent='请手动复制'}
 }
 function demoStep(title,body,...choices){
  clearInterval(passTimer)
